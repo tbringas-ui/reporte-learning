@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte — Nippy Learning · Abril 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background:  hsl(0,0%,96.1%);
+    --bg-white:    hsl(0,0%,100%);
+    --foreground:  hsl(240,3.7%,11%);
+    --primary:     hsl(222,87%,55%);
+    --muted-fg:    hsl(240,4%,46%);
+    --border:      hsl(240,4.3%,91%);
+    --radius:      0.5rem;
+    --green:       #16a34a;
+    --amber:       #F0A500;
+    --red:         #dc2626;
+    --ff:          'Figtree', system-ui, sans-serif;
+    --mono:        'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--ff);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 13.5px;
+    line-height: 1.75;
+    padding: 48px 24px;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; }
+
+  .header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 14px;
+  }
+  .eyebrow span.line {
+    display: block; width: 18px; height: 1px;
+    background: var(--primary); opacity: .4;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h1 em { font-style: italic; color: var(--primary); }
+
+  .header-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted-fg);
+  }
+
+  .section { margin-bottom: 40px; }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--primary); }
+
+  .card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+
+  .sep { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* GRIDS */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  /* METRIC CARDS */
+  .metric-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .metric-label {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted-fg); margin-bottom: 6px;
+  }
+  .metric-value {
+    font-family: var(--mono); font-size: 26px; font-weight: 500;
+    color: var(--foreground); line-height: 1; margin-bottom: 4px;
+  }
+  .metric-value.red   { color: var(--red); }
+  .metric-value.amber { color: var(--amber); }
+  .metric-value.green { color: var(--green); }
+  .metric-value.blue  { color: var(--primary); }
+  .metric-sub { font-size: 11px; color: var(--muted-fg); }
+
+  /* PROGRESS */
+  .progress-wrap {
+    height: 4px; background: var(--border);
+    border-radius: 2px; overflow: hidden; margin-top: 10px;
+  }
+  .progress-bar { height: 100%; border-radius: 2px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+  }
+  .badge.red    { background: #fef2f2; color: var(--red); }
+  .badge.amber  { background: #fffbeb; color: var(--amber); }
+  .badge.green  { background: #f0fdf4; color: var(--green); }
+  .badge.blue   { background: #eff6ff; color: var(--primary); }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .insight-box p { font-size: 14px; color: var(--muted-fg); line-height: 1.75; }
+  .insight-box strong { color: var(--foreground); font-weight: 600; }
+
+  /* FINDING ROWS */
+  .finding-row {
+    display: flex; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid var(--border); align-items: flex-start;
+  }
+  .finding-row:last-child { border-bottom: none; }
+  .finding-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .finding-text { font-size: 13px; color: var(--muted-fg); line-height: 1.6; }
+  .finding-text strong { color: var(--foreground); font-weight: 600; }
+
+  /* PROBLEM CARD */
+  .problem-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .problem-header {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 8px;
+  }
+  .problem-title { font-size: 13px; font-weight: 600; color: var(--foreground); }
+  .problem-body { font-size: 12.5px; color: var(--muted-fg); line-height: 1.6; }
+
+  /* PROPOSAL */
+  .proposal-item {
+    display: flex; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--border); align-items: flex-start;
+  }
+  .proposal-item:last-child { border-bottom: none; }
+  .proposal-num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--primary); font-weight: 500; min-width: 24px; margin-top: 2px;
+  }
+  .proposal-title { font-size: 13px; font-weight: 600; color: var(--foreground); margin-bottom: 2px; }
+  .proposal-desc { font-size: 12.5px; color: var(--muted-fg); line-height: 1.6; }
+
+  /* IN PROGRESS BOX */
+  .inprogress-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .inprogress-title {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--primary); margin-bottom: 10px;
+  }
+  .inprogress-body { font-size: 13px; color: var(--foreground); line-height: 1.7; }
+  .inprogress-body span { font-family: var(--mono); font-size: 12px; color: var(--primary); }
+
+  /* BIG GAUGE */
+  .gauge-wrap {
+    display: flex; align-items: center; gap: 32px;
+    padding: 24px 0;
+  }
+  .gauge-bar-outer {
+    flex: 1; height: 8px; background: var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+  .gauge-bar-inner { height: 100%; border-radius: 4px; }
+
+  /* COUNTRY TAG */
+  .country-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .country-row:last-child { border-bottom: none; }
+  .country-name { font-size: 13px; font-weight: 500; color: var(--foreground); min-width: 180px; }
+  .country-val { font-family: var(--mono); font-size: 13px; color: var(--foreground); min-width: 60px; }
+  .country-note { font-size: 12px; color: var(--muted-fg); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: var(--ff); font-weight: 800;
+    font-style: italic; font-size: 20px; color: var(--foreground);
+  }
+  .footer-meta {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted-fg); text-align: right;
+  }
+  .footer-note {
+    font-size: 10px; color: var(--border);
+    text-align: center; margin-top: 16px; letter-spacing: 0.05em;
+  }
+
+  @media print { body { background: white; padding: 24px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">
+      <span class="line"></span>
+      REPORTE DE IMPACTO — ABRIL 2025
+      <span class="line"></span>
+    </div>
+    <h1>Nippy <em>Learning.</em></h1>
+    <div class="header-date">Cohorte marzo 2025 · Seguimiento abril · Generado: abril 2025</div>
+  </div>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Resumen ejecutivo
+      <span class="line"></span>
+    </div>
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="metric-card">
+        <div class="metric-label">Iniciaron en marzo</div>
+        <div class="metric-value">1.363</div>
+        <div class="metric-sub">cohorte base</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Objetivo abril</div>
+        <div class="metric-value blue">894</div>
+        <div class="metric-sub">+20% sobre 745</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Certificaron en abril</div>
+        <div class="metric-value red">752</div>
+        <div class="metric-sub">+7 vs marzo</div>
+        <div class="progress-wrap">
+          <div class="progress-bar" style="width:84%;background:var(--red)"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Gap vs objetivo</div>
+        <div class="metric-value red">−142</div>
+        <div class="metric-sub">certificaciones faltantes</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <p>El objetivo de abril era lograr <strong>894 certificaciones</strong> (+20% sobre la cohorte de marzo). Se cerraron <strong>752</strong>, lo que representa un crecimiento real de apenas <strong>+7 usuarios (+0,9%)</strong>. El problema no fue la falta de usuarios disponibles — la cohorte existía — sino la ausencia de una estrategia efectiva y sostenida de reactivación sobre ella.</p>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- KPI DETALLADO -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Cálculo del KPI
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title">La brecha en <em>números.</em></h2>
+    <div class="card">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--foreground);margin-bottom:2px">Tasa de finalización base (marzo)</div>
+          <div style="font-size:12px;color:var(--muted-fg)">745 certificaron de 1.363 que iniciaron</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:22px;font-weight:500;color:var(--foreground)">54,7%</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--foreground);margin-bottom:2px">Objetivo abril (+20%)</div>
+          <div style="font-size:12px;color:var(--muted-fg)">745 × 1,2 = 894 certificaciones</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:22px;font-weight:500;color:var(--primary)">894</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--foreground);margin-bottom:2px">Resultado real</div>
+          <div style="font-size:12px;color:var(--muted-fg)">745 base + 7 nuevas = 752 certificaciones</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:22px;font-weight:500;color:var(--red)">752</div>
+      </div>
+
+      <div style="padding:16px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--foreground);margin-bottom:2px">Avance vs objetivo</div>
+            <div style="font-size:12px;color:var(--muted-fg)">752 de 894 — faltaron 142 certificaciones</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="badge red">0,9% crecimiento</span>
+            <div style="font-family:var(--mono);font-size:22px;font-weight:500;color:var(--red)">84%</div>
+          </div>
+        </div>
+        <div class="progress-wrap" style="height:6px">
+          <div class="progress-bar" style="width:84%;background:var(--red)"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- DIAGNÓSTICO -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Diagnóstico de problemas
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title">Por qué no se <em>alcanzó.</em></h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Bloqueo operativo — OneSignal inactivo</div>
+        <span class="badge red">Alto impacto</span>
+      </div>
+      <div class="problem-body">La plataforma de envíos estuvo inactiva durante los primeros 15 días del mes. Se perdió la mitad del período sin capacidad de comunicar. La reactivación fue tardía y no se compensó con mayor intensidad en la segunda quincena.</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Falta de segmentación sobre la cohorte</div>
+        <span class="badge red">Alto impacto</span>
+      </div>
+      <div class="problem-body">No se trabajó específicamente sobre los usuarios de marzo con cursos incompletos. Los mensajes se enviaron a la base general sin personalización, con baja relevancia para quienes ya habían iniciado y necesitaban un empujón para terminar.</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Baja presión de comunicación y monocanal</div>
+        <span class="badge red">Alto impacto</span>
+      </div>
+      <div class="problem-body">Dependencia exclusiva del email, el canal de menor engagement. No se utilizaron push notifications ni WhatsApp. El volumen de impactos efectivos fue insuficiente para mover la cohorte.</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Estrategia reactiva — sin plan desde el día 1</div>
+        <span class="badge amber">Impacto medio</span>
+      </div>
+      <div class="problem-body">No hubo un plan activo desde el inicio del mes. Las acciones fueron tardías, sin consistencia y sin iteraciones correctivas cuando los números mostraban que el objetivo estaba en riesgo.</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Incentivos desaprovechados</div>
+        <span class="badge amber">Impacto medio</span>
+      </div>
+      <div class="problem-body">Existían incentivos disponibles (cascos vía inDrive), pero solo aplicaban a República Dominicana y no fueron correctamente comunicados ni explotados. Se priorizó adquisición de nuevos usuarios en lugar de finalización de la cohorte existente.</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <div class="problem-title">Limitaciones de data</div>
+        <span class="badge amber">Impacto medio</span>
+      </div>
+      <div class="problem-body">No se puede medir: usuarios reactivados, usuarios que reingresaron sin terminar, ni puntos de abandono dentro del curso. Esta opacidad impidió tomar decisiones basadas en comportamiento real.</div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- OBSERVACIONES POR PAÍS -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Desglose por país
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title">Dónde se <em>movió.</em></h2>
+    <div class="card">
+      <div class="country-row">
+        <div class="country-name">República Dominicana</div>
+        <div class="country-val" style="color:var(--green)">+7</div>
+        <span class="badge green" style="margin-right:8px">Único crecimiento</span>
+        <div class="country-note">Asociado a incentivos inDrive (cascos). Único país con impacto positivo medible.</div>
+      </div>
+      <div class="country-row">
+        <div class="country-name">Resto de países</div>
+        <div class="country-val" style="color:var(--red)">+0</div>
+        <span class="badge red" style="margin-right:8px">Sin impacto</span>
+        <div class="country-note">Sin acciones diferenciadas. Sin incentivos disponibles. Sin movimiento medible.</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding-left:2px;font-size:12px;color:var(--muted-fg)">El único crecimiento se explica por incentivos, no por comunicación. Confirma que sin motivación tangible la reactivación no ocurre.</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- APRENDIZAJES -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Aprendizajes
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title">Lo que nos deja <em>abril.</em></h2>
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--green);margin-bottom:10px">✓ Lo que aprendimos</div>
+        <div class="finding-row" style="padding-top:0">
+          <div class="finding-dot" style="background:var(--green)"></div>
+          <div class="finding-text">Los <strong>incentivos funcionan</strong>: el único delta positivo vino de donde había un beneficio concreto.</div>
+        </div>
+        <div class="finding-row">
+          <div class="finding-dot" style="background:var(--green)"></div>
+          <div class="finding-text">La <strong>cohorte existe y tiene potencial</strong>: hay 611 usuarios de marzo que aún no certificaron.</div>
+        </div>
+        <div class="finding-row">
+          <div class="finding-dot" style="background:var(--green)"></div>
+          <div class="finding-text">Se identificó la necesidad de <strong>automatización</strong> y se inició el desarrollo con n8n.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--red);margin-bottom:10px">✗ Lo que hay que cambiar</div>
+        <div class="finding-row" style="padding-top:0">
+          <div class="finding-dot" style="background:var(--red)"></div>
+          <div class="finding-text">No se puede depender de <strong>un solo canal</strong> ni de una plataforma sin redundancia.</div>
+        </div>
+        <div class="finding-row">
+          <div class="finding-dot" style="background:var(--red)"></div>
+          <div class="finding-text"><strong>Sin segmentación</strong>, los mensajes no mueven a quien ya inició: los trata como si nunca hubiera entrado.</div>
+        </div>
+        <div class="finding-row">
+          <div class="finding-dot" style="background:var(--red)"></div>
+          <div class="finding-text">Sin <strong>tracking de progreso</strong>, no hay forma de saber cuándo intervenir ni cómo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- EN CURSO -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Acciones en curso
+      <span class="line"></span>
+    </div>
+    <div class="inprogress-box">
+      <div class="inprogress-title">🔵 En implementación</div>
+      <div class="inprogress-body">
+        Automatización de emails con <strong>n8n</strong> para usuarios que no finalizaron el curso:<br>
+        <span>→ Día 3</span> &nbsp; <span>→ Día 7</span> &nbsp; <span>→ Día 10</span> &nbsp; <span>→ Recordatorio mensual</span><br><br>
+        Estado: agente creado · <strong>pendiente ajuste técnico en la toma de datos</strong> para activar en mayo.
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- PROPUESTAS -->
+  <div class="section">
+    <div class="eyebrow">
+      <span class="line"></span>
+      Propuestas de mejora
+      <span class="line"></span>
+    </div>
+    <h2 class="section-title">Acciones para <em>mayo.</em></h2>
+    <div class="card">
+      <div class="proposal-item">
+        <div class="proposal-num">01</div>
+        <div>
+          <div class="proposal-title">Reactivación estructurada de la cohorte</div>
+          <div class="proposal-desc">Crear flujos específicos para usuarios con cursos incompletos, con mensajes personalizados según su progreso. Activar desde el día 1 del mes, no de forma reactiva.</div>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="proposal-num">02</div>
+        <div>
+          <div class="proposal-title">Segmentación obligatoria en todas las comunicaciones</div>
+          <div class="proposal-desc">Separar siempre: usuarios nuevos / usuarios en progreso / usuarios abandonados. Ningún envío a base general sin segmentar.</div>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="proposal-num">03</div>
+        <div>
+          <div class="proposal-title">Multicanalidad: push + WhatsApp + email</div>
+          <div class="proposal-desc">No depender de un solo canal. Incorporar push notifications y WhatsApp como canales primarios. Si una plataforma falla, los otros sostienen la comunicación.</div>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="proposal-num">04</div>
+        <div>
+          <div class="proposal-title">Uso estratégico de incentivos por finalización</div>
+          <div class="proposal-desc">Aplicar incentivos específicamente a usuarios que ya iniciaron y están cerca de terminar. Comunicar el beneficio de forma clara y reiterada — no como anuncio puntual.</div>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="proposal-num">05</div>
+        <div>
+          <div class="proposal-title">Monitoreo semanal con ajuste de acciones</div>
+          <div class="proposal-desc">Definir un pulso de revisión cada 7 días. Si el ritmo de certificaciones está por debajo del objetivo parcial, activar acciones correctivas de inmediato.</div>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="proposal-num">06</div>
+        <div>
+          <div class="proposal-title">Incorporar métricas de progreso y abandono</div>
+          <div class="proposal-desc">Implementar tracking de reactivación, progreso por módulo y punto de abandono. Sin estos datos no es posible optimizar la intervención.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Nippy</div>
+    <div class="footer-meta">
+      Reporte de Impacto · Abril 2025<br>
+      Área de Marketing · OKR 3 — KR2
+    </div>
+  </div>
+  <div class="footer-note">Generado con identidad Nippy Brand Guidelines v2.0</div>
+
+</div>
+</body>
+</html>
